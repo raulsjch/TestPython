@@ -1,0 +1,38 @@
+class Pessoa:
+    def __init__(self, nome, altura, idade, peso):
+        self.nome = nome
+        self.altura = altura
+        self.idade = idade
+        self.peso = peso
+
+    def metodo_da_classe(self):
+        print(f"Nome: {self.nome}, Altura: {self.altura}, Idade: {self.idade}, Peso: {self.peso}")
+
+    def calculaIMC(self):
+        imc = self.peso / (self.altura ** 2)
+        print(f"IMC de {self.nome}: {imc:.2f}")
+
+    def MaiordeIdade(self):
+        if self.idade >= 18:
+            return True
+        return False
+
+
+pessoas = []
+
+for i in range(4):
+    nome = input("Coloque seu nome: ")
+    altura = float(input("Coloque sua altura (em metros): "))
+    idade = int(input("Coloque sua idade: "))
+    peso = float(input("Coloque seu peso (em kg): "))
+
+    pessoa = Pessoa(nome, altura, idade, peso)
+    pessoas.append(pessoa)
+
+for p in pessoas:
+    p.metodo_da_classe()
+    p.calculaIMC()
+    if p.MaiordeIdade():
+        print(f"{p.nome} é maior de idade.\n")
+    else:
+        print(f"{p.nome} é menor de idade.\n")
